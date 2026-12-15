@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Design Discord slash commands visually. Live preview, templates and discord.js / discord.py code export without a Discord login.">
+<meta name="theme-color" content="#030303">
+<title>CommandForge Studio — Forge Suite</title>
+<link rel="stylesheet" href="../shared/css/font-data.css">
+<link rel="stylesheet" href="../shared/css/app.css">
+<link rel="stylesheet" href="../shared/css/suite.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23262626'/%3E%3Cpath d='M11 7 21 25M7 13h7m4 6h7' stroke='%23f4f4f4' stroke-width='1.7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="m7 4 10 16M4 9h6m4 6h6"/></symbol>
+  <symbol id="i-suite" viewBox="0 0 24 24"><path d="M3.5 3.5h6v6h-6zm11 0h6v6h-6zm-11 11h6v6h-6zm11 0h6v6h-6z"/></symbol>
+  <symbol id="i-templates" viewBox="0 0 24 24"><path d="M3.5 3.5h6v6h-6zm11 0h6v6h-6zm-11 11h6v6h-6zm11 0h6v6h-6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 6-6 6 6 6m6-12 6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.7"/><path d="m15 15 4 4"/></symbol>
+</svg>
+<div class="suite-bar">
+  <span class="suite-tag">FORGE SUITE</span>
+  <a href="../" data-i18n="suiteHub"></a>
+  <a href="./" class="here">CommandForge</a>
+  <a href="../permforge/">PermForge</a>
+  <a href="../roleforge/">RoleForge</a>
+  <a href="../widgetforge/">WidgetForge</a>
+  <a href="https://github.com/abdelrhmanwaleed4/EmbedForge" target="_blank" rel="noopener noreferrer">EmbedForge</a>
+</div>
+<header class="app-header">
+  <div class="header-inner">
+    <a class="brand" href="./"><span class="brand-icon"><svg><use href="#i-mark"/></svg></span><span class="app-logo">Command<span>Forge</span></span></a>
+    <nav class="tabs" data-i18n-aria="workspace">
+      <button class="tab active" id="tab-composer" data-i18n="tabComposer" aria-pressed="true"></button>
+    </nav>
+    <button class="secondary locale" id="btn-lang"></button>
+  </div>
+</header>
+
+<main class="studio-shell">
+  <section class="studio-intro">
+    <div class="work-breadcrumb">
+      <div class="studio-mark" aria-hidden="true"><svg><use href="#i-mark"/></svg></div>
+      <h1 dir="ltr">CommandForge</h1>
+      <p class="intro-caption" data-i18n="identityCaption"></p>
+    </div>
+    <div class="workspace-meta"><p class="current-preset" id="toolbar-context"></p><div class="workspace-actions">
+      <button class="secondary" id="import-open" data-i18n="importJson"></button>
+      <button class="primary" id="template-open" type="button" aria-haspopup="dialog"><svg><use href="#i-templates"/></svg><span data-i18n="browseTemplates"></span></button>
+    </div></div>
+  </section>
+
+  <div class="composer-layout">
+    <section class="preview-pane" id="live-card" aria-labelledby="preview-heading">
+      <div class="preview-stage">
+        <div class="stage-art" aria-hidden="true"></div>
+        <div class="stage-head"><div class="stage-label"><span class="preview-icon"><svg><use href="#i-eye"/></svg></span><h2 id="preview-heading" data-i18n="preview"></h2></div><span class="live-badge"><span class="light-dot"></span><span data-i18n="live"></span></span></div>
+        <div class="stage-content">
+          <div class="discord-window"><div class="channel-bar"><span class="channel-symbol" aria-hidden="true">#</span><span data-i18n="previewChannel"></span></div><div class="preview-box" id="preview"></div></div>
+        </div>
+        <div class="stage-foot"><span class="preview-validation" id="preview-status"></span><a class="mobile-edit" href="#edit-heading" data-i18n="editJump"></a></div>
+      </div>
+      <details class="export-box" id="export-details">
+        <summary><svg><use href="#i-code"/></svg><span data-i18n="code"></span><span class="export-label" dir="ltr">JS / PY / JSON</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+        <div class="export-body">
+          <div class="code-tabs" data-i18n-aria="code">
+            <button class="tab active" data-code="js" aria-pressed="true">discord.js</button>
+            <button class="tab" data-code="py" aria-pressed="false">discord.py</button>
+            <button class="tab" data-code="json" aria-pressed="false">API JSON</button>
+            <button class="tab" data-code="regjs" aria-pressed="false" data-i18n="tabRegJs"></button>
+            <button class="tab" data-code="regpy" aria-pressed="false" data-i18n="tabRegPy"></button>
+          </div>
+          <pre class="code-output" id="code-output" tabindex="0"></pre>
+          <div class="output-actions"><button class="secondary" id="download-code" data-i18n="downloadFile"></button><button class="copy-btn" id="btn-copy" data-i18n="copy"></button></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="pane form-pane" aria-labelledby="edit-heading">
+      <div class="pane-head"><div><h2 id="edit-heading" data-i18n="editHeading"></h2><p id="editor-context"></p></div><a class="back-preview" href="#live-card"><svg><use href="#i-eye"/></svg><span data-i18n="preview"></span></a></div>
+      <div class="form-inner">
+        <div class="field-head"><h3 data-i18n="commands"></h3><button class="secondary small" id="btn-add-command" data-i18n="addCommand"></button></div>
+        <div class="cmd-chips" id="cmd-chips"></div>
+
+        <div class="label-row"><label for="f-name" data-i18n="cmdName"></label><span class="counter" id="count-name"></span></div>
+        <input id="f-name" class="mono" dir="ltr" autocomplete="off" placeholder="ticket">
+        <div class="label-row"><label for="f-description" data-i18n="cmdDesc"></label><span class="counter" id="count-description"></span></div>
+        <input id="f-description" dir="auto" autocomplete="off" data-i18n-placeholder="descPlaceholder">
+
+        <div class="sub-nav" id="sub-nav"></div>
+        <div class="field-head"><h3 id="options-heading" data-i18n="options"></h3><div><button class="secondary small" id="btn-add-sub" data-i18n="addSub"></button> <button class="secondary small" id="btn-add-option" data-i18n="addOption"></button></div></div>
+        <div id="options-list"></div>
+
+        <details class="detail-card" id="details-card">
+          <summary><span data-i18n="detailTitle"></span><span class="details-plus" aria-hidden="true">+</span></summary>
+          <div class="details-body">
+            <div class="label-row"><label for="f-perms" data-i18n="fPerms"></label></div>
+            <div class="color-row"><input id="f-perms" class="mono" dir="ltr" inputmode="numeric" placeholder="0"><a class="secondary perm-link" href="../permforge/" data-i18n="buildInPerm"></a></div>
+            <div class="check-grid" style="margin-top:10px">
+              <label class="toggle"><input type="checkbox" id="ctx-guild" checked><span data-i18n="ctxGuild"></span></label>
+              <label class="toggle"><input type="checkbox" id="ctx-dm" checked><span data-i18n="ctxDm"></span></label>
+              <label class="toggle"><input type="checkbox" id="ctx-private" checked><span data-i18n="ctxPrivate"></span></label>
+              <label class="toggle"><input type="checkbox" id="f-nsfw"><span data-i18n="fNsfw"></span></label>
+            </div>
+          </div>
+        </details>
+
+        <details class="detail-card" id="reply-card">
+          <summary><span data-i18n="replyTitle"></span><span class="details-plus" aria-hidden="true">+</span></summary>
+          <div class="details-body">
+            <p class="media-note" data-i18n="replyHint"></p>
+            <div class="label-row"><label for="r-title" data-i18n="rTitle"></label></div>
+            <input id="r-title" dir="auto" autocomplete="off">
+            <div class="label-row"><label for="r-description" data-i18n="rDesc"></label></div>
+            <textarea id="r-description" dir="auto" rows="3"></textarea>
+            <div class="grid-2 form-row">
+              <div><label for="r-color-hex" data-i18n="rColor"></label><div class="color-row"><input type="color" id="r-color" value="#F5F2EA"><input id="r-color-hex" class="mono" dir="ltr" placeholder="#F5F2EA"></div></div>
+              <div><label for="r-footer" data-i18n="rFooter"></label><input id="r-footer" dir="auto" autocomplete="off"></div>
+            </div>
+            <div class="output-actions" style="margin-top:10px">
+              <button class="secondary small" id="r-import" data-i18n="rImport"></button>
+              <button class="secondary small" id="r-clear" data-i18n="rClear"></button>
+              <a class="secondary perm-link" href="https://github.com/abdelrhmanwaleed4/EmbedForge" target="_blank" rel="noopener noreferrer" data-i18n="openEmbed"></a>
+            </div>
+          </div>
+        </details>
+
+        <div id="warnings" class="warnings" aria-live="polite"></div>
+        <div class="output-actions" style="margin-top:14px"><button class="secondary" id="btn-export-json" data-i18n="exportJson"></button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="project-grid">
+    <article class="project-card"><span class="project-icon" aria-hidden="true">◈</span><div><div class="eyeline" data-i18n="suiteLabel"></div><h2>PermForge</h2><p data-i18n="permCopy"></p><a href="../permforge/"><span data-i18n="openPerm"></span><svg><use href="#i-arrow"/></svg></a></div></article>
+    <article class="project-card"><span class="project-icon" aria-hidden="true">↗</span><div><div class="eyeline" data-i18n="suiteLabel"></div><h2>EmbedForge</h2><p data-i18n="embedCopy"></p><a href="https://github.com/abdelrhmanwaleed4/EmbedForge" target="_blank" rel="noopener noreferrer"><span data-i18n="openEmbedCard"></span><svg><use href="#i-arrow"/></svg></a></div></article>
+  </div>
+</main>
+
+<footer class="studio-footer"><span>CommandForge — Forge Suite</span><span data-i18n="footerPrivacy"></span><a href="../" data-i18n="backHub"></a></footer>
+
+<dialog id="template-dialog" aria-labelledby="lib-heading">
+  <div class="library-head"><div><h2 id="lib-heading" data-i18n="templates"></h2><p id="library-count"></p></div><button class="secondary icon-close" id="template-close" type="button" data-i18n-aria="cancel">×</button></div>
+  <label class="library-search"><svg><use href="#i-search"/></svg><input id="template-search" type="search" data-i18n-placeholder="templateSearch" data-i18n-aria="templateSearch"></label>
+  <div id="template-list" class="template-list"></div>
+</dialog>
+<dialog id="import-dialog" aria-labelledby="import-heading">
+  <form id="import-form">
+    <h2 id="import-heading" data-i18n="importJson"></h2>
+    <p data-i18n="importHint"></p>
+    <label class="sr-only" for="import-text">JSON</label><textarea id="import-text" dir="ltr" rows="8" spellcheck="false" required placeholder='[ { "name": "ticket", … } ]'></textarea>
+    <p id="import-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button class="secondary" type="button" id="import-close" data-i18n="cancel"></button><button type="submit" data-i18n="importApply"></button></div>
+  </form>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
