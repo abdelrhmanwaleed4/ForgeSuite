@@ -17,9 +17,17 @@ The ticket workflow connects them: design `/ticket` in CommandForge, design its 
 
 ## Run it | التشغيل
 
-**Easiest (no install):** open `dist-standalone/Forge-Suite-Hub.html` in a browser. Each tool is one self-contained HTML file.
+**Run offline from GitHub (no install):**
 
-**From source:** serve this folder with any static server (`python3 -m http.server`) and open `index.html`. ES modules need http(s), not file://.
+1. Click **Code → Download ZIP**, or [download the ZIP directly](https://github.com/abdelrhmanwaleed4/ForgeSuite/archive/refs/heads/main.zip).
+2. Extract the whole ZIP, keeping the `dist-standalone` folder next to the launcher.
+3. Double-click `Forge-Suite-Hub.html` in the extracted `ForgeSuite-main` folder. You can also open `dist-standalone/Forge-Suite-Hub.html` directly. Do not open `index.html` for offline use.
+
+**التشغيل من GitHub من غير إنترنت أو تثبيت:** اختار **Code → Download ZIP** أو [نزّل الملف مباشرة](https://github.com/abdelrhmanwaleed4/ForgeSuite/archive/refs/heads/main.zip). فكّ ضغط الملف بالكامل، وبعدها افتح `Forge-Suite-Hub.html` بدبل كليك من فولدر `ForgeSuite-main`. خلّي فولدر `dist-standalone` جنب ملف التشغيل، وما تفتحش `index.html` للتشغيل من غير إنترنت.
+
+CommandForge, PermForge, RoleForge and WidgetForge's custom banner editor work offline. EmbedForge is a separate download; opening external links or loading official Discord widget previews requires internet access.
+
+**From source:** serve this folder with any static server (`python3 -m http.server`) and open `index.html`. ES modules need HTTP(S), not `file://`.
 
 ### RoleForge and WidgetForge | الأداتان الجديدتان
 
