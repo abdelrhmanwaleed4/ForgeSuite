@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Discord permission lab: calculate permission integers, simulate channel overwrites and build bot invite links. Private and local.">
+<meta name="theme-color" content="#030303">
+<title>PermForge Lab — Forge Suite</title>
+<link rel="stylesheet" href="../shared/css/font-data.css">
+<link rel="stylesheet" href="../shared/css/app.css">
+<link rel="stylesheet" href="../shared/css/suite.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23262626'/%3E%3Crect x='9' y='14' width='14' height='10' rx='2.5' fill='none' stroke='%23f4f4f4' stroke-width='1.6'/%3E%3Cpath d='M12 14v-3a4 4 0 1 1 8 0v3M16 18v2.5' stroke='%23f4f4f4' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-mark" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.7"/><path d="m15 15 4 4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+</svg>
+<div class="suite-bar">
+  <span class="suite-tag">FORGE SUITE</span>
+  <a href="../" data-i18n="suiteHub"></a>
+  <a href="../commandforge/">CommandForge</a>
+  <a href="./" class="here">PermForge</a>
+  <a href="../roleforge/">RoleForge</a>
+  <a href="../widgetforge/">WidgetForge</a>
+  <a href="https://github.com/abdelrhmanwaleed4/EmbedForge" target="_blank" rel="noopener noreferrer">EmbedForge</a>
+</div>
+<header class="app-header">
+  <div class="header-inner">
+    <a class="brand" href="./"><span class="brand-icon"><svg><use href="#i-mark"/></svg></span><span class="app-logo">Perm<span>Forge</span></span></a>
+    <nav class="tabs" data-i18n-aria="workspace">
+      <button class="tab active" data-pane="calc" aria-pressed="true" data-i18n="tabCalc"></button>
+      <button class="tab" data-pane="sim" aria-pressed="false" data-i18n="tabSim"></button>
+      <button class="tab" data-pane="presets" aria-pressed="false" data-i18n="tabPresets"></button>
+    </nav>
+    <button class="secondary locale" id="btn-lang"></button>
+  </div>
+</header>
+
+<main class="studio-shell">
+  <section class="studio-intro">
+    <div class="work-breadcrumb">
+      <div class="studio-mark" aria-hidden="true"><svg><use href="#i-mark"/></svg></div>
+      <h1 dir="ltr">PermForge</h1>
+      <p class="intro-caption" data-i18n="identityCaption"></p>
+    </div>
+    <div class="workspace-meta"><p class="current-preset" id="toolbar-context"></p><div class="workspace-actions">
+      <button class="secondary" id="btn-clear" data-i18n="clearAll"></button>
+      <button class="primary" id="btn-copy-int"><span data-i18n="copyInt"></span></button>
+    </div></div>
+  </section>
+
+  <!-- Calculator -->
+  <section id="pane-calc">
+    <div class="perm-int-box">
+      <span class="pi-label" data-i18n="intLabel"></span>
+      <span class="pi-value" id="perm-int">0</span>
+      <button class="secondary small" id="btn-copy-hex" data-i18n="copyHex"></button>
+    </div>
+    <div class="perm-tools">
+      <input class="search-input" id="perm-search" type="search" data-i18n-placeholder="permSearch">
+      <input class="search-input" id="perm-decode" type="text" inputmode="numeric" dir="ltr" data-i18n-placeholder="decodePh" style="max-width:230px">
+      <div class="chan-chips" id="chan-chips"></div>
+    </div>
+    <div id="perm-groups"></div>
+  </section>
+
+  <!-- Simulator -->
+  <section id="pane-sim" hidden>
+    <div class="composer-layout">
+      <section class="preview-pane">
+        <div class="preview-stage">
+          <div class="stage-art" aria-hidden="true"></div>
+          <div class="stage-head"><div class="stage-label"><span class="preview-icon"><svg><use href="#i-eye"/></svg></span><h2 data-i18n="simResult"></h2></div><span class="live-badge"><span class="light-dot"></span><span data-i18n="live"></span></span></div>
+          <div class="stage-content" style="overflow:auto">
+            <div class="perm-int-box" style="margin-top:14px"><span class="pi-label" data-i18n="effectiveInt"></span><span class="pi-value" id="sim-int">0</span></div>
+            <div class="sim-status" id="sim-status"></div>
+            <ol class="trace-list" id="sim-trace"></ol>
+          </div>
+          <div class="stage-foot"><span class="preview-validation" id="sim-status-line"></span><a class="mobile-edit" href="#sim-edit" data-i18n="editJump"></a></div>
+        </div>
+      </section>
+      <section class="pane form-pane" id="sim-edit">
+        <div class="pane-head"><div><h2 data-i18n="simSetup"></h2><p data-i18n="simHint"></p></div></div>
+        <div class="form-inner">
+          <div class="pane-section">
+            <h3><span data-i18n="channelKind"></span></h3>
+            <select id="sim-channel" class="select"></select>
+          </div>
+          <div class="pane-section">
+            <h3><span data-i18n="roles"></span> <span class="count-pill" id="role-count"></span></h3>
+            <div id="roles-list"></div>
+            <button class="secondary small" id="btn-add-role" data-i18n="addRole"></button>
+          </div>
+          <div class="pane-section">
+            <h3><span data-i18n="memberRoles"></span></h3>
+            <div class="check-grid" id="member-roles"></div>
+          </div>
+          <div class="pane-section">
+            <h3><span data-i18n="overwrites"></span></h3>
+            <div id="ow-list"></div>
+            <button class="secondary small" id="btn-add-ow" data-i18n="addOw"></button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Presets -->
+  <section id="pane-presets" hidden>
+    <div class="preset-grid" id="preset-grid"></div>
+    <div class="pane-section" style="margin-top:26px">
+      <h3><span data-i18n="inviteTitle"></span></h3>
+      <div class="note-card" data-i18n="inviteHint"></div>
+      <div class="grid-2 form-row" style="max-width:640px">
+        <div><label for="inv-client" data-i18n="invClient"></label><input id="inv-client" class="mono" dir="ltr" inputmode="numeric" placeholder="123456789012345678"></div>
+        <div><label for="inv-guild" data-i18n="invGuild"></label><input id="inv-guild" class="mono" dir="ltr" inputmode="numeric" data-i18n-placeholder="invGuildPh"></div>
+      </div>
+      <div class="perm-int-box" style="max-width:860px"><span class="pi-value" id="inv-url" style="font-size:13px"></span><button class="secondary small" id="btn-copy-inv" data-i18n="copyLink"></button></div>
+    </div>
+    <div class="pane-section" style="margin-top:18px">
+      <h3><span data-i18n="snippetTitle"></span></h3>
+      <div class="code-tabs" style="max-width:340px">
+        <button class="tab active" data-snip="js">discord.js</button>
+        <button class="tab" data-snip="py">discord.py</button>
+      </div>
+      <pre class="code-output" id="snippet-output" tabindex="0" style="max-width:860px"></pre>
+      <div class="output-actions"><button class="copy-btn" id="btn-copy-snippet" data-i18n="copy"></button></div>
+    </div>
+  </section>
+</main>
+
+<footer class="studio-footer"><span>PermForge — Forge Suite</span><span data-i18n="footerPrivacy"></span><a href="../" data-i18n="backHub"></a></footer>
+
+<dialog id="picker-dialog" aria-labelledby="picker-heading">
+  <div class="library-head"><div><h2 id="picker-heading"></h2><p id="picker-sub"></p></div><button class="secondary icon-close" id="picker-close" type="button">×</button></div>
+  <label class="library-search"><svg><use href="#i-search"/></svg><input id="picker-search" type="search" data-i18n-placeholder="permSearch"></label>
+  <div id="picker-body"></div>
+  <div class="dialog-actions"><button class="primary" id="picker-done" data-i18n="done"></button></div>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
