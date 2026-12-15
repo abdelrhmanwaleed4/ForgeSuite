@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="RoleForge, a tool for Discord creators. Part of Forge Suite.">
+<meta name="theme-color" content="#030303">
+<title>RoleForge — Forge Suite</title>
+<link rel="stylesheet" href="../shared/css/font-data.css">
+<link rel="stylesheet" href="../shared/css/app.css">
+<link rel="stylesheet" href="../shared/css/suite.css">
+</head>
+<body class="forge-next">
+<svg aria-hidden="true" class="svg-defs" xmlns="http://www.w3.org/2000/svg"><symbol id="i-mark" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></symbol></svg>
+<nav class="suite-bar" aria-label="Forge Suite"><span class="suite-tag">FORGE SUITE</span><a href="../" data-i18n="suite"></a><a href="../command/">CommandForge</a>
+<a href="../perm/">PermForge</a>
+<a href="../role/" class="here" aria-current="page">RoleForge</a>
+<a href="../widget/">WidgetForge</a>
+<a href="https://github.com/abdelrhmanwaleed4/EmbedForge" target="_blank" rel="noopener noreferrer">EmbedForge</a></nav>
+<header class="app-header"><div class="header-inner"><a class="brand" href="../roleforge/"><span class="brand-icon"><svg><use href="#i-mark"/></svg></span><span class="app-logo">Role<span>Forge</span></span></a><button class="secondary locale" id="btn-lang"></button></div></header>
+<main class="studio-shell">
+<section class="forge-hero"><div class="studio-mark"><svg aria-hidden="true"><use href="#i-mark"/></svg></div><p class="forge-kicker" dir="ltr">FORGE SUITE / STUDIO 03</p><h1 dir="ltr">RoleForge</h1><p data-i18n="intro"></p></section>
+<div class="forge-layout">
+<section class="forge-panel forge-preview" id="preview-panel" aria-labelledby="preview-title"><header class="forge-head"><span class="forge-number">01</span><div><h2 id="preview-title" data-i18n="preview"></h2><p data-i18n="previewSub"></p></div></header><div class="forge-body" id="preview"></div><div class="forge-foot"><a href="#editor" class="forge-link" data-i18n="edit"></a></div></section>
+<section class="forge-panel" id="editor" aria-labelledby="edit-title"><header class="forge-head"><span class="forge-number">02</span><div><h2 id="edit-title" data-i18n="edit"></h2><p data-i18n="editSub"></p></div></header><div class="forge-body">
+<div class="form-row"><label for="preset" data-i18n="preset"></label><div class="forge-actions"><select id="preset"></select><button type="button" class="secondary" id="apply" data-i18n="apply"></button></div></div>
+<div class="field-head"><h3 data-i18n="roles"></h3><button type="button" class="secondary" id="add" data-i18n="add"></button></div>
+<div class="forge-actions" id="roles"></div>
+<div class="forge-fields form-row">
+<div><label for="name" data-i18n="name"></label><input id="name" dir="auto" maxlength="100" autocomplete="off"></div>
+<div><label for="color" data-i18n="color"></label><input id="color" type="color"></div>
+</div>
+<div class="forge-palette" id="palette"></div>
+<div class="forge-actions form-row"><button class="secondary" id="up" data-i18n="up"></button><button class="secondary" id="down" data-i18n="down"></button><button class="secondary" id="dup" data-i18n="duplicate"></button><button class="secondary" id="remove" data-i18n="remove"></button></div>
+<div class="forge-checks form-row">
+<label><input id="hoist" type="checkbox"><span data-i18n="hoist"></span></label>
+<label><input id="mention" type="checkbox"><span data-i18n="mention"></span></label>
+</div>
+<details class="detail-card" id="perms"><summary data-i18n="perms"></summary><div class="details-body">
+<label for="perm-search" data-i18n="search"></label><input id="perm-search" type="search" dir="auto">
+<div id="perm-list" class="forge-perms"></div><output class="mono" dir="ltr" id="bits"></output>
+<a id="perm-bridge" class="forge-link" data-i18n="inPerm"></a>
+</div></details>
+<p id="risk" class="forge-alert" hidden data-i18n="risks"></p>
+<div class="forge-actions form-row"><button id="export" class="primary" data-i18n="export"></button><button id="import" class="secondary" data-i18n="import"></button><input id="file" type="file" accept="application/json,.json" class="sr-only" tabindex="-1" aria-hidden="true"></div>
+<p id="status" class="forge-alert" role="status" hidden></p></div></section>
+</div>
+<p class="forge-note" data-i18n="privacy"></p>
+</main>
+<footer class="studio-footer"><span>RoleForge / Forge Suite</span><a href="../" data-i18n="suite"></a></footer>
+<script type="module" src="js/app.js"></script>
+</body></html>
